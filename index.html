@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GNOTW 廣告素材分析報告 · 分析報告彙整</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,0.9) 0, rgba(255,255,255,0) 6%),
+      radial-gradient(circle at 82% 8%, rgba(255,255,255,0.85) 0, rgba(255,255,255,0) 5%),
+      radial-gradient(circle at 60% 30%, rgba(255,255,255,0.7) 0, rgba(255,255,255,0) 4%),
+      linear-gradient(180deg, #7fd4ff 0%, #a4e6ff 35%, #cdf3ea 100%);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+  .display-font { font-family: "Baloo 2", "Noto Sans TC", sans-serif; }
+
+  header {
+    position: relative;
+    padding: 28px 6vw 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .cloud {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0.9;
+  }
+  .badge-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #fff6d8, #ffe27a);
+    border: 4px solid #ff8a00;
+    border-radius: 999px;
+    padding: 8px 26px;
+    box-shadow: 0 6px 0 #d96a00, 0 10px 16px rgba(0,0,0,0.15);
+  }
+  .badge-title span.dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #ff6b9d;
+    box-shadow: 0 0 0 3px #ffffff;
+  }
+  .badge-title .label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #d9530a;
+  }
+  h1.main-title {
+    margin: 20px 0 6px;
+    font-size: 44px;
+    font-weight: 800;
+    color: #ffffff;
+    -webkit-text-stroke: 3px #2f6fb0;
+    paint-order: stroke fill;
+    letter-spacing: 1px;
+  }
+  .main-sub {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f6fb0;
+    background: #ffffff;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+
+  .board {
+    max-width: 880px;
+    margin: -30px auto 0;
+    background: #fffaf0;
+    border: 6px solid #ffb347;
+    border-radius: 32px;
+    box-shadow: 0 14px 0 #e08a1f, 0 20px 30px rgba(0,0,0,0.18);
+    padding: 34px 34px 10px;
+    position: relative;
+  }
+  .board::before {
+    content: "";
+    position: absolute;
+    top: -22px; left: 50%;
+    transform: translateX(-50%);
+    width: 64px; height: 64px;
+    background: #ffe27a;
+    border: 5px solid #ff8a00;
+    border-radius: 50%;
+    box-shadow: 0 6px 0 #d96a00;
+  }
+  .board::after {
+    content: "★";
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    color: #ff8a00;
+    font-size: 26px;
+  }
+  .board-heading {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #d9530a;
+    letter-spacing: 4px;
+    margin: 14px 0 26px;
+  }
+
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #ffffff;
+    border: 4px solid #ffd27a;
+    border-radius: 22px;
+    padding: 22px 24px;
+    margin-bottom: 26px;
+    position: relative;
+    box-shadow: 0 8px 0 #f0c05a, 0 12px 18px rgba(0,0,0,0.08);
+    transition: transform .15s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+  }
+  .card.hot {
+    border-color: #ff8fab;
+    box-shadow: 0 8px 0 #ff6b9d, 0 12px 18px rgba(0,0,0,0.1);
+  }
+
+  .ribbon {
+    position: absolute;
+    top: -14px;
+    left: 22px;
+    background: linear-gradient(180deg, #ff6b9d, #ff3d78);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #c81856;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .month-chip {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: #ffffff;
+    background: #ff8a00;
+    border-radius: 14px;
+    padding: 2px 14px;
+    box-shadow: 0 4px 0 #cc6d00;
+  }
+  .card.hot .month-chip { background: #ff3d78; box-shadow: 0 4px 0 #c81856; }
+  .card-year {
+    font-size: 13px;
+    font-weight: 700;
+    color: #a3a3a3;
+  }
+  .card-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6bb400;
+    margin: 10px 0 4px;
+    letter-spacing: 1px;
+  }
+  .card-headline {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #35507a;
+    margin: 0 0 14px;
+  }
+
+  ul.stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  ul.stats li {
+    font-size: 14px;
+    color: #555;
+    padding-left: 26px;
+    position: relative;
+    line-height: 1.6;
+  }
+  ul.stats li::before {
+    content: "🎯";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    font-size: 14px;
+  }
+
+  .go-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    background: linear-gradient(180deg, #7ee787, #4fc95e);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #2f9e3d;
+  }
+  .card.hot .go-btn {
+    background: linear-gradient(180deg, #ffb3c6, #ff6b9d);
+    box-shadow: 0 4px 0 #c81856;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #4a7ea8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="cloud" style="width:120px;height:50px;top:20px;left:5%;"></div>
+  <div class="cloud" style="width:80px;height:36px;top:60px;left:14%;"></div>
+  <div class="cloud" style="width:100px;height:44px;top:16px;right:8%;"></div>
+  <div class="cloud" style="width:70px;height:32px;top:56px;right:18%;"></div>
+
+  <div class="badge-title">
+    <span class="dot"></span>
+    <span class="label">GNOTW CREATIVE BATTLE REPORT</span>
+  </div>
+  <h1 class="main-title display-font">廣告素材分析報告</h1>
+</header>
+
+<div class="board">
+  <a class="card hot" href="https://chalsyliu.github.io/GNO-Creative-Report-2026-08/" target="_blank" rel="noopener">
+    <span class="ribbon">NEW 新分析報告</span>
+    <div class="card-top">
+      <span class="month-chip">8月</span>
+      <span class="card-year">2026 年分析報告</span>
+    </div>
+    <p class="card-eyebrow">本月分析</p>
+    <p class="card-headline display-font">戰鬥／塔防新兵突圍 GNO_B_1110 穩坐王座</p>
+    <ul class="stats">
+      <li>本期 46 支素材中僅 3 支 CTR 達 1.0% 以上，GNO_V_Retro_005 影片格式連續多期領先戰場</li>
+      <li>AI-B-033 以戰鬥／塔防新招式打破奇幻角色定式，GNO_B_1110 曝光 6.4 萬仍是最穩的老將</li>
+    </ul>
+    <span class="go-btn">查看完整分析報告 →</span>
+  </a>
+
+  <a class="card" href="https://chalsyliu.github.io/GNO-Creative-Report-2026-07/" target="_blank" rel="noopener">
+    <div class="card-top">
+      <span class="month-chip">7月</span>
+      <span class="card-year">2026 年分析報告</span>
+    </div>
+    <p class="card-eyebrow">本月分析</p>
+    <p class="card-headline display-font">影片小隊全面壓制 多角色組隊公式持續有效</p>
+    <ul class="stats">
+      <li>GNO_V_Retro_005／456／002 三支影片包辦本期前三名，戰鬥效率明顯優於靜態圖素材</li>
+      <li>AI-B 系列與 GNO_B_1110 延續「多角色 + 獎勵／CTA + 藍色系配色」組隊公式，大規模出戰仍維持 CTR ≥1%</li>
+    </ul>
+    <span class="go-btn">查看完整分析報告 →</span>
+  </a>
+
+</div>
+
+<footer>GNOTW Creative Intelligence · 資料整理自素材成效分析報告</footer>
+
+</body>
+</html>
